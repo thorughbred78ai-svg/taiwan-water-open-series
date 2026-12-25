@@ -71,6 +71,10 @@ systemctl --user enable --now taiwan-water-open-series.socket
 
 ---
 
+### Telegram 查詢與推播範例
+
+Telegram 查詢與推播範例：[`telegram/`](telegram/) 內含 Python 標準函式庫 bot（指令查詢＋`/subscribe` 訂閱推播去重），token 只走環境變數、chat id 白名單，詳見 [telegram/README.md](telegram/README.md)。
+
 ## English
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-water-open-series)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/) [![Taiwan Water Open Series](https://img.shields.io/badge/Taiwan%20Water-Open%20Series-0e7c9c.svg)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) [![Creator: HHHuang](https://img.shields.io/badge/Creator-HHHuang-blue.svg)](https://github.com/thorughbred78ai-svg)
@@ -137,6 +141,10 @@ The service binds `127.0.0.1:8911` only and uses mimalloc (disable with `--no-de
 | **Series portal (this repo)** | Catalogues every member, with search and local status probing | **8911** | [taiwan-water-open-series](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases/tag/v1.0.0) |
 
 Licence: MIT. Creator: HHHuang.
+
+### Telegram query & push example
+
+Telegram query & push example: [`telegram/`](telegram/) contains a standard-library Python bot (command queries plus `/subscribe` subscription pushes with dedup); token via environment only, chat-ID allow-list — see [telegram/README.md](telegram/README.md).
 
 <!-- related-projects -->
 ## 相關專案 / Related projects
