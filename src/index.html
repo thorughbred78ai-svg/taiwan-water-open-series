@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣水資源開放系列</title>
+<style>
+:root{--bg:#f4f8fa;--card:#fff;--ink:#16303c;--mut:#5b7280;--acc:#0e7c9c;--line:#d7e4ea;
+--ok:#2e9e5b;--off:#c0392b;--unk:#9aa7ad;--warnbg:#fff7e8;--warnline:#ecd9ae}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0b4f68,#0e7c9c);color:#fff;padding:26px 20px}
+header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.94;max-width:980px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:20px}h3{margin:16px 0 8px;font-size:16px}
+p{line-height:1.65}.src,small{color:var(--mut);font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.member{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.member h3{margin:0;font-size:18px}.repo{font-family:ui-monospace,monospace;color:var(--mut);font-size:13px}
+.desc{margin:0;line-height:1.6;flex:1}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#eef6f9}
+.badge.building{background:var(--warnbg);border-color:var(--warnline)}
+.badge.token{background:#fdeeee;border-color:#f0c9c9}
+.links{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+a{color:var(--acc)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--unk);margin-right:6px;vertical-align:-1px}
+.dot.ok{background:var(--ok)}.dot.off{background:var(--off)}
+.health{font-size:13px;color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+button,select,input[type=search]{border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:9px;padding:9px 14px;font-size:15px}
+button{cursor:pointer}button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+input[type=search]{min-width:230px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#eef6f9;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .v{font-size:26px;font-weight:700}.stat .k{color:var(--mut);font-size:13px}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.65}
+.arch{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.layer{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
+.layer b{display:block;margin-bottom:4px}.layer span{color:var(--mut);font-size:14px;line-height:1.6}
+.arrow{text-align:center;color:var(--acc);font-size:18px;line-height:1.2;padding:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}.tbl{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}th{background:#eaf3f7}
+footer{color:var(--mut);font-size:13px;line-height:1.7;padding:6px 2px 26px}
+.hide{display:none}
+@media(max-width:640px){header h1{font-size:23px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+<h1 data-i18n="title"></h1>
+<p data-i18n="subtitle"></p>
+</header>
+<div class="wrap">
+<div class="bar">
+ <span style="flex:1"></span>
+ <button id="langBtn">English</button>
+</div>
+
+<section class="card">
+ <h2 data-i18n="introH"></h2>
+ <p data-i18n="intro1"></p>
+ <p data-i18n="intro2"></p>
+ <div class="stats">
+  <div class="stat"><div class="v" id="st-members">11</div><div class="k" data-i18n="stMembers"></div></div>
+  <div class="stat"><div class="v" id="st-released">8</div><div class="k" data-i18n="stReleased"></div></div>
+  <div class="stat"><div class="v" id="st-building">2</div><div class="k" data-i18n="stBuilding"></div></div>
+  <div class="stat"><div class="v">MIT</div><div class="k" data-i18n="stLicense"></div></div>
+  <div class="stat"><div class="v">127.0.0.1</div><div class="k" data-i18n="stLocal"></div></div>
+ </div>
+ <p class="warn" data-i18n="honestWarn"></p>
+</section>
+
+<section class="card">
+ <h2 data-i18n="membersH"></h2>
+ <div class="bar" id="filters">
+  <input type="search" id="q">
+  <button data-cat="" class="on" data-i18n="catAll"></button>
+  <button data-cat="realtime" data-i18n="catRealtime"></button>
+  <button data-cat="hydrology" data-i18n="catHydrology"></button>
+  <button data-cat="hydraulics" data-i18n="catHydraulics"></button>
+  <button data-cat="impact" data-i18n="catImpact"></button>
+  <button data-cat="stats" data-i18n="catStats"></button>
+  <span style="flex:1"></span>
+  <button id="probeBtn" class="go" data-i18n="probe"></button>
+ </div>
+ <p class="src" data-i18n="probeNote"></p>
+ <p class="src" id="countLine"></p>
+ <div class="grid" id="cards"></div>
+ <p class="src"><a href="/api/members" data-i18n="apiMembers"></a> ·
+ <a href="/api/members.csv" data-i18n="csvMembers"></a> ·
+ <a href="/api/health" data-i18n="apiHealth"></a></p>
+</section>
+
+<section class="card">
+ <h2 data-i18n="archH"></h2>
+ <p data-i18n="archIntro"></p>
+ <div class="arch">
+  <div class="layer"><b data-i18n="archSrcT"></b><span data-i18n="archSrc"></span></div>
+  <div class="arrow">&#8595;</div>
+  <div class="layer"><b data-i18n="archSdkT"></b><span data-i18n="archSdk"></span></div>
+  <div class="arrow">&#8595;</div>
+  <div class="layer"><b data-i18n="archAnaT"></b><span data-i18n="archAna"></span></div>
+  <div class="arrow">&#8595;</div>
+  <div class="layer"><b data-i18n="archHydT"></b><span data-i18n="archHyd"></span></div>
+  <div class="arrow">&#8595;</div>
+  <div class="layer"><b data-i18n="archImpT"></b><span data-i18n="archImp"></span></div>
+  <div class="arrow">&#8595;</div>
+  <div class="layer"><b data-i18n="archPortalT"></b><span data-i18n="archPortal"></span></div>
+ </div>
+ <p class="src" data-i18n="archNote"></p>
+</section>
+
+<section class="card">
+ <h2 data-i18n="tableH"></h2>
+ <div class="tbl"><table>
+  <thead><tr>
+   <th data-i18n="thName"></th><th>Repo</th><th>Port</th>
+   <th data-i18n="thCat"></th><th data-i18n="thStatus"></th><th>GitHub</th><th>Release</th>
+  </tr></thead>
+  <tbody id="tbody"></tbody>
+ </table></div>
+</section>
+
+<section class="card">
+ <h2 data-i18n="licenseH"></h2>
+ <p data-i18n="license1"></p>
+ <p data-i18n="license2"></p>
+ <p class="warn" data-i18n="licenseWarn"></p>
+</section>
+
+<footer>
+ <span data-i18n="footer1"></span><br>
+ <span data-i18n="footer2"></span>
+</footer>
+</div>
+
+<script>
+const I18N={
+zh:{
+ title:"台灣水資源開放系列",
+ subtitle:"Taiwan Water Open Series — 11 個 MIT 授權的台灣水資源工具，創作者 HHHuang。本頁為系列入口：彙整全部成員、分類、本機 port 與 GitHub 連結，並可偵測各成員在本機是否已啟動。",
+ introH:"系列介紹",
+ intro1:"本系列把台灣水務日常需要的計算與資料工具做成一支支小而專的 Rust 網頁服務：即時水情、水文分析、水理檢核、影響評估與統計視覺化。每支工具都是單一 binary、只綁 127.0.0.1、低頻服務以 systemd socket activation 喚醒、閒置 600 秒自動停止，不常駐吃資源；介面與 README 皆為繁體中文 / English 雙語。",
+ intro2:"資料原則是不假造：免金鑰的公開來源直接串接；需要授權碼、api_key 或 token 的來源（CWA、MOENV、NCDR、IoW 會員等）在卡片上明標，由使用者自備金鑰；取不到的資料顯示未串接或無法判讀，不以示範數字冒充即時資料（示範平台會明標示範）。",
+ stMembers:"系列成員",stReleased:"已有 v1.0.0 release",stBuilding:"第三批建置中",
+ stLicense:"全部成員授權",stLocal:"僅綁本機，不對外開放",
+ honestWarn:"誠實邊界：本系列為輔助工具，非政府官方系統，計算結果不取代技師簽證與正式審查。第三批 taiwan-flood-impact（8907）與 taiwan-groundwater（8908）於本入口頁建立時仍在平行開發中，GitHub repo 尚未建立，卡片連結為預留；storm-sewer-analyzer 尚無 v1.0.0 release，連結指向 releases 列表。",
+ membersH:"成員卡片牆",
+ catAll:"全部",catRealtime:"即時資料",catHydrology:"水文分析",catHydraulics:"水理檢核",
+ catImpact:"影響評估",catStats:"統計視覺化",
+ probe:"偵測本機狀態",
+ probeNote:"健康偵測由瀏覽器直接 fetch 各成員的本機 health 端點（no-cors）。跨 port 受 CORS 限制，只能判斷埠是否有回應，讀不到狀態碼與內容；偵測不到顯示「未啟動 / 未知」，不假裝在線。偵測會喚醒 socket activation 的成員（閒置 600 秒後自行停止）。若本頁不是以 http://127.0.0.1 開啟，瀏覽器的混合內容限制可能使偵測一律失敗，此時狀態僅供參考、實際未知。",
+ searchPh:"搜尋名稱、repo、關鍵字…",
+ countLine:"顯示 {n} / {total} 個成員",
+ apiMembers:"成員清單 JSON（/api/members）",csvMembers:"成員清單 CSV",apiHealth:"本頁健康檢查（/api/health）",
+ localLink:"本機開啟",repoLink:"GitHub repo",releaseLink:"v1.0.0 release",
+ releaseNone:"releases（尚無 v1.0.0）",releaseBuilding:"v1.0.0 release（預留，建置中）",
+ repoBuilding:"GitHub repo（預留，建置中）",
+ batchExisting:"既有成員",batch1:"第一批",batch2:"第二批",batch3:"第三批",
+ statusReleased:"已發布",statusNoRelease:"尚無 release",statusBuilding:"建置中",
+ tokenBadge:"需自備金鑰/token（部分功能）",
+ healthUnknown:"本機狀態：尚未偵測",healthProbing:"本機狀態：偵測中…",
+ healthOk:"本機狀態：埠有回應（已啟動；CORS 限制下無法讀取內容）",
+ healthOff:"本機狀態：未啟動 / 未知（無回應，或被瀏覽器限制擋下）",
+ archH:"系列架構與資料流",
+ archIntro:"系列以即時水情 SDK 為資料底座，分析與檢核工具在其上運算，影響評估把水理與雨量結果轉成受影響對象統計；本入口頁只做目錄與本機狀態偵測，不持有金鑰、不轉送資料。",
+ archSrcT:"資料來源層",archSrc:"水利署 OpenAPI / FHY 防災資訊服務網（免金鑰）、data.gov.tw 公開資料集；CWA 需授權碼、MOENV 需 api_key、NCDR 部分資料需 token、IoW 部分感測器需會員——需金鑰者一律由使用者自備並明標。",
+ archSdkT:"資料底座：taiwan-water-data（8901）",archSdk:"把多來源即時水位、雨量、水庫、地下水與警報正規化成統一 JSON schema，提供測站目錄、快取與來源連通狀態；其他成員逐步改吃此 SDK，避免每支工具各寫一套抓取邏輯。",
+ archAnaT:"水文與統計分析層",archAna:"taiwan-idf（8902）產出設計雨量；taiwan-water-quality（8903）算 RPI/CTSI；taiwan-water-use（8906）彙總水權與用水；taiwan-groundwater（8908，建置中）分析地下水位與地層下陷。",
+ archHydT:"水理檢核層",archHyd:"taiwan-1d-hydraulics（8904）算斷面水理與水面線；taiwan-outflow-check（8905）吃 IDF 設計雨量做開發出流與滯洪檢核；storm-sewer-analyzer（8899）做雨水下水道斷面檢核。",
+ archImpT:"影響評估層",archImp:"taoyuan-impact（8888）與 taiwan-flood-impact（8907，建置中）把淹水範圍、雨量與警報轉成受影響地址點、人口、避難收容所與救災資源統計；淹水潛勢僅供防災整備，非即時淹水預報。",
+ archPortalT:"入口層：本頁（8911）",archPortal:"彙整 11 個成員的卡片、分類、搜尋篩選、GitHub / release 連結與本機健康偵測；river-smart-platform（8900）為河川營運示範介面，示範資料明標。",
+ archNote:"國外參考專案（SFINCS、LISFLOOD-FP、HEC-RAS 等 GPL 或免費非開源者）僅借鑑功能設計，不複製程式碼，以免污染 MIT 授權。",
+ tableH:"系列成員互連表",
+ thName:"名稱",thCat:"分類",thStatus:"狀態",
+ licenseH:"授權與誠實邊界",
+ license1:"全部成員以 MIT 授權公開，創作者 HHHuang；每個 repo 附 LICENSE、雙語 README、截圖與 v1.0.0 release（Linux binary + SHA256，建置中與尚無 release 者如卡片標示）。無 header logo，repo 內不含金鑰與個人資料。",
+ license2:"需 token/key 的功能一律明標並由使用者自備：CWA 授權碼、MOENV api_key、NCDR token、IoW 會員。本入口頁本身不需要也不儲存任何金鑰；健康偵測只連向 127.0.0.1 的成員埠。",
+ licenseWarn:"本系列為輔助工具、非官方系統：水理與出流檢核不取代 HEC-RAS 等正式模式與技師簽證；淹水潛勢為防災整備用途，不作即時淹水預報；示範資料與範例資料均明標，不冒充即時或官方數據。使用者應以專業判斷覆核輸出。",
+ footer1:"台灣水資源開放系列（Taiwan Water Open Series）· 創作者 HHHuang · MIT License · 入口頁 port 8911（127.0.0.1）",
+ footer2:"成員清單亦可由 /api/members（JSON）與 /api/members.csv 取得。"
+},
+en:{
+ title:"Taiwan Water Open Series",
+ subtitle:"11 MIT-licensed Taiwan water-resources tools by HHHuang. This portal catalogues every member with its category, local port and GitHub links, and can probe whether each member is running locally.",
+ introH:"About the series",
+ intro1:"The series turns everyday Taiwan water-work calculations and data tasks into small, focused Rust web services: realtime data, hydrology, hydraulics checks, impact assessment and statistics. Each tool is a single binary bound to 127.0.0.1 only; low-frequency services wake via systemd socket activation and stop after 600 idle seconds instead of staying resident. Every UI and README is bilingual (Traditional Chinese / English).",
+ intro2:"The data rule is no fabrication: key-free public sources are integrated directly; sources that need a key or token (CWA, MOENV, NCDR, IoW membership) are labelled on the card and use your own credentials; unavailable data is shown as not integrated or not determinable, never dressed up as live data (demo platforms say so).",
+ stMembers:"Series members",stReleased:"With a v1.0.0 release",stBuilding:"Batch 3 under construction",
+ stLicense:"Licence of every member",stLocal:"Localhost only, not exposed",
+ honestWarn:"Honest limits: this series is a set of assistive tools, not an official government system, and results do not replace licensed-engineer sign-off or formal review. Batch 3 (taiwan-flood-impact on 8907 and taiwan-groundwater on 8908) was still under parallel development when this portal was built; their GitHub repos did not exist yet and the card links are reserved. storm-sewer-analyzer has no v1.0.0 release yet, so its link points to the releases list.",
+ membersH:"Member cards",
+ catAll:"All",catRealtime:"Realtime data",catHydrology:"Hydrology",catHydraulics:"Hydraulics checks",
+ catImpact:"Impact assessment",catStats:"Statistics & visualisation",
+ probe:"Probe local status",
+ probeNote:"Health probing fetches each member's local health endpoint directly from your browser (no-cors). Cross-port CORS limits mean it can only tell whether the port responds; it cannot read the status code or body. No response is shown as not running / unknown, never faked as online. Probing wakes socket-activated members (they stop again after 600 idle seconds). If this page was not opened via http://127.0.0.1, mixed-content rules may block every probe; treat the result as unknown in that case.",
+ searchPh:"Search name, repo, keyword...",
+ countLine:"Showing {n} of {total} members",
+ apiMembers:"Member list JSON (/api/members)",csvMembers:"Member list CSV",apiHealth:"Portal health (/api/health)",
+ localLink:"Open locally",repoLink:"GitHub repo",releaseLink:"v1.0.0 release",
+ releaseNone:"Releases (no v1.0.0 yet)",releaseBuilding:"v1.0.0 release (reserved, under construction)",
+ repoBuilding:"GitHub repo (reserved, under construction)",
+ batchExisting:"Existing member",batch1:"Batch 1",batch2:"Batch 2",batch3:"Batch 3",
+ statusReleased:"Released",statusNoRelease:"No release yet",statusBuilding:"Under construction",
+ tokenBadge:"Own key/token needed (some features)",
+ healthUnknown:"Local status: not probed yet",healthProbing:"Local status: probing...",
+ healthOk:"Local status: port responds (running; body unreadable under CORS)",
+ healthOff:"Local status: not running / unknown (no response, or blocked by the browser)",
+ archH:"Series architecture and data flow",
+ archIntro:"The realtime water-data SDK is the data foundation; analysis and hydraulics tools compute on top of it; impact tools turn hydraulics and rainfall into affected-people statistics. This portal only catalogues members and probes local status; it holds no keys and forwards no data.",
+ archSrcT:"Data sources",archSrc:"WRA OpenAPI and the FHY disaster-prevention service (key-free), data.gov.tw open datasets; CWA needs an authorisation key, MOENV an api_key, parts of NCDR a token, and some IoW sensors a membership. Keyed sources are always labelled and use your own credentials.",
+ archSdkT:"Data foundation: taiwan-water-data (8901)",archSdk:"Normalises multi-source realtime river and groundwater levels, rainfall, reservoir data and alerts into one JSON schema, with a station catalogue, caching and per-source connectivity status. Other members gradually consume this SDK instead of each writing its own fetchers.",
+ archAnaT:"Hydrology and statistics layer",archAna:"taiwan-idf (8902) produces design rainfall; taiwan-water-quality (8903) computes RPI/CTSI; taiwan-water-use (8906) aggregates water rights and water use; taiwan-groundwater (8908, under construction) analyses groundwater levels and land subsidence.",
+ archHydT:"Hydraulics check layer",archHyd:"taiwan-1d-hydraulics (8904) computes section hydraulics and water-surface profiles; taiwan-outflow-check (8905) consumes IDF design rainfall for development outflow and detention checks; storm-sewer-analyzer (8899) checks storm-sewer sections.",
+ archImpT:"Impact assessment layer",archImp:"taoyuan-impact (8888) and taiwan-flood-impact (8907, under construction) turn flood extents, rainfall and alerts into affected address points, population, shelters and rescue-resource statistics. Flood-potential maps are for preparedness, not realtime flood forecasting.",
+ archPortalT:"Portal layer: this page (8911)",archPortal:"Catalogues all 11 members with cards, categories, search and filters, GitHub / release links and local health probing. river-smart-platform (8900) is a river-operations demo interface with labelled demo data.",
+ archNote:"Foreign references (GPL or free-but-not-open-source tools such as SFINCS, LISFLOOD-FP and HEC-RAS) inform feature design only; no code is copied, keeping the MIT licence clean.",
+ tableH:"Series member cross-links",
+ thName:"Name",thCat:"Category",thStatus:"Status",
+ licenseH:"Licence and honest limits",
+ license1:"Every member is published under the MIT licence by creator HHHuang, with a LICENSE file, bilingual README, screenshot and a v1.0.0 release (Linux binary plus SHA256), except where a card says under construction or no release yet. No header logos, and no keys or personal data in any repo.",
+ license2:"Features that need a token or key are always labelled and use your own credentials: CWA authorisation key, MOENV api_key, NCDR token, IoW membership. This portal needs and stores no keys; health probing only connects to member ports on 127.0.0.1.",
+ licenseWarn:"This series is assistive tooling, not an official system: hydraulics and outflow checks do not replace formal models such as HEC-RAS or licensed-engineer sign-off; flood-potential maps are for preparedness, not realtime flood forecasting; demo and sample data are labelled and never passed off as live or official figures. Review outputs with professional judgement.",
+ footer1:"Taiwan Water Open Series · Creator HHHuang · MIT License · Portal port 8911 (127.0.0.1)",
+ footer2:"The member list is also available as /api/members (JSON) and /api/members.csv."
+}};
+
+let lang=localStorage.getItem("taiwan-water-open-series-lang")||"zh";
+let members=[],activeCat="",health={};
+
+function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.zh[k]||k;}
+function catLabel(c){return t({realtime:"catRealtime",hydrology:"catHydrology",hydraulics:"catHydraulics",impact:"catImpact",stats:"catStats"}[c]);}
+function batchLabel(b){return t({existing:"batchExisting",batch1:"batch1",batch2:"batch2",batch3:"batch3"}[b]);}
+function statusLabel(s){return t({released:"statusReleased","no-release":"statusNoRelease",building:"statusBuilding"}[s]);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function applyI18n(root){
+ (root||document).querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+ document.title=t("title");
+ document.documentElement.lang=(lang==="zh"?"zh-Hant":"en");
+ document.getElementById("q").placeholder=t("searchPh");
+ document.getElementById("langBtn").textContent=(lang==="zh"?"English":"Traditional Chinese");
+}
+// Translate any [data-i18n] nodes added later (dictionary i18n + MutationObserver).
+new MutationObserver(muts=>{
+ for(const m of muts)for(const n of m.addedNodes){
+  if(n.nodeType!==1)continue;
+  if(n.dataset&&n.dataset.i18n)n.textContent=t(n.dataset.i18n);
+  if(n.querySelectorAll)n.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+ }
+}).observe(document.body,{childList:true,subtree:true});
+
+function visibleMembers(){
+ const q=document.getElementById("q").value.trim().toLowerCase();
+ return members.filter(m=>{
+  if(activeCat&&m.category!==activeCat)return false;
+  if(!q)return true;
+  const hay=[m.repo,m.name_zh,m.name_en,m.desc_zh,m.desc_en,String(m.port),m.category].join(" ").toLowerCase();
+  return hay.includes(q);
+ });
+}
+
+function healthHtml(m){
+ const s=health[m.repo]||"unknown";
+ const dot=s==="ok"?"ok":(s==="off"?"off":"");
+ const key={unknown:"healthUnknown",probing:"healthProbing",ok:"healthOk",off:"healthOff"}[s];
+ return `<span class="dot ${dot}"></span>${esc(t(key))}`;
+}
+
+function render(){
+ applyI18n();
+ const list=visibleMembers();
+ document.getElementById("countLine").textContent=
+  t("countLine").replace("{n}",list.length).replace("{total}",members.length);
+ document.getElementById("cards").innerHTML=list.map(m=>{
+  const name=lang==="zh"?m.name_zh:m.name_en;
+  const desc=lang==="zh"?m.desc_zh:m.desc_en;
+  const token=lang==="zh"?m.token_zh:m.token_en;
+  const repoLabel=m.status==="building"?t("repoBuilding"):t("repoLink");
+  const relLabel=m.status==="released"?t("releaseLink"):
+    (m.status==="building"?t("releaseBuilding"):t("releaseNone"));
+  return `<article class="member" data-repo="${esc(m.repo)}">
+   <h3>${esc(name)}</h3>
+   <div class="repo">${esc(m.repo)} · 127.0.0.1:${m.port}</div>
+   <div class="badges">
+    <span class="badge">${esc(catLabel(m.category))}</span>
+    <span class="badge">${esc(batchLabel(m.batch))}</span>
+    <span class="badge ${m.status==="building"?"building":""}">${esc(statusLabel(m.status))}</span>
+    ${token?`<span class="badge token">${esc(t("tokenBadge"))}</span>`:""}
+   </div>
+   <p class="desc">${esc(desc)}</p>
+   ${token?`<p class="src">${esc(token)}</p>`:""}
+   <div class="links">
+    <a href="${esc(m.local_url)}" target="_blank" rel="noopener">${esc(t("localLink"))} :${m.port}</a>
+    <a href="${esc(m.repo_url)}" target="_blank" rel="noopener">${esc(repoLabel)}</a>
+    <a href="${esc(m.release_url)}" target="_blank" rel="noopener">${esc(relLabel)}</a>
+   </div>
+   <div class="health" data-health="${esc(m.repo)}">${healthHtml(m)}</div>
+  </article>`;
+ }).join("");
+ document.getElementById("tbody").innerHTML=members.map(m=>`<tr>
+  <td>${esc(lang==="zh"?m.name_zh:m.name_en)}</td><td>${esc(m.repo)}</td><td>${m.port}</td>
+  <td>${esc(catLabel(m.category))}</td><td>${esc(statusLabel(m.status))}</td>
+  <td><a href="${esc(m.repo_url)}" target="_blank" rel="noopener">GitHub</a></td>
+  <td><a href="${esc(m.release_url)}" target="_blank" rel="noopener">Release</a></td></tr>`).join("");
+}
+
+async function probe(){
+ const btn=document.getElementById("probeBtn");btn.disabled=true;
+ await Promise.all(members.map(async m=>{
+  health[m.repo]="probing";renderHealth(m);
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(),3000);
+  try{
+   // no-cors: opaque response only proves the port answered (CORS limit).
+   await fetch(`http://127.0.0.1:${m.port}${m.health_path}`,
+     {mode:"no-cors",cache:"no-store",signal:ctl.signal});
+   health[m.repo]="ok";
+  }catch(e){health[m.repo]="off";}
+  clearTimeout(timer);renderHealth(m);
+ }));
+ btn.disabled=false;
+}
+function renderHealth(m){
+ document.querySelectorAll(`[data-health="${m.repo}"]`).forEach(el=>{el.innerHTML=healthHtml(m);});
+}
+
+document.getElementById("langBtn").addEventListener("click",()=>{
+ lang=(lang==="zh"?"en":"zh");
+ localStorage.setItem("taiwan-water-open-series-lang",lang);
+ render();
+});
+document.getElementById("q").addEventListener("input",render);
+document.querySelectorAll("#filters [data-cat]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  activeCat=b.dataset.cat;
+  document.querySelectorAll("#filters [data-cat]").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+ });
+});
+document.getElementById("probeBtn").addEventListener("click",probe);
+
+fetch("/api/members").then(r=>r.json()).then(d=>{
+ members=d.members;
+ document.getElementById("st-members").textContent=members.length;
+ document.getElementById("st-released").textContent=members.filter(m=>m.status==="released").length;
+ document.getElementById("st-building").textContent=members.filter(m=>m.status==="building").length;
+ render();
+ if(new URLSearchParams(location.search).get("probe")==="1")probe();
+}).catch(()=>{render();});
+render();
+</script>
+</body></html>
