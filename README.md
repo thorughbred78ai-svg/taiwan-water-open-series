@@ -137,3 +137,10 @@ The service binds `127.0.0.1:8911` only and uses mimalloc (disable with `--no-de
 | **Series portal (this repo)** | Catalogues every member, with search and local status probing | **8911** | [taiwan-water-open-series](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases/tag/v1.0.0) |
 
 Licence: MIT. Creator: HHHuang.
+
+<!-- related-projects -->
+## 相關專案 / Related projects
+
+- 台灣水資源開放系列入口 / Taiwan Water Open Series portal: https://github.com/thorughbred78ai-svg/taiwan-water-open-series
+- 全部公開專案 / All public projects: https://github.com/thorughbred78ai-svg?tab=repositories
+- 創作者 / Creator: HHHuang（MIT License）
