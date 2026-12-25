@@ -34,8 +34,8 @@ cargo run --release   # http://127.0.0.1:8911
 ### 誠實邊界
 
 - 本系列為**輔助工具、非政府官方系統**；水理與出流檢核不取代正式模式與技師簽證，淹水潛勢為防災整備用途、非即時淹水預報，示範/範例資料均明標。
-- 第三批 `taiwan-flood-impact`（8907）與 `taiwan-groundwater`（8908）於本入口頁建立時仍在平行開發中，GitHub repo 尚未建立，卡片與下表連結為**預留並明標建置中**，不假裝可達。
-- `storm-sewer-analyzer`（8899）尚無 v1.0.0 release，release 連結指向 releases 列表。
+- 第三批 `taiwan-groundwater`（8908）已公開並發布 v1.0.0 release；`taiwan-flood-impact`（8907）repo 已公開、服務已上線，但 v1.0.0 release 尚待發布，卡片與下表**明標尚無 release**，release 連結指向 releases 列表，不假裝已有 v1.0.0。
+- `storm-sewer-analyzer`（8899）同樣尚無 v1.0.0 release，release 連結指向 releases 列表。
 - 入口頁本身不需要也不儲存任何金鑰；健康偵測只連向 `127.0.0.1` 的成員埠。
 
 ### 部署（systemd socket activation）
@@ -63,8 +63,8 @@ systemctl --user enable --now taiwan-water-open-series.socket
 | 一維水理檢核 | 斷面水理、正常/臨界水深、標準步推水面線 | 8904 | [taiwan-1d-hydraulics](https://github.com/thorughbred78ai-svg/taiwan-1d-hydraulics) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-1d-hydraulics/releases/tag/v1.0.0) |
 | 開發出流檢核 | 尖峰流量、允許放流量、滯洪與抽水機檢核 | 8905 | [taiwan-outflow-check](https://github.com/thorughbred78ai-svg/taiwan-outflow-check) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-outflow-check/releases/tag/v1.0.0) |
 | 水權與用水統計 | 水權彙總與各標的用水歷年趨勢 | 8906 | [taiwan-water-use](https://github.com/thorughbred78ai-svg/taiwan-water-use) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-water-use/releases/tag/v1.0.0) |
-| 洪水影響評估引擎（建置中） | 淹水圖層轉受影響人口與資源統計 | 8907 | [taiwan-flood-impact](https://github.com/thorughbred78ai-svg/taiwan-flood-impact)（預留） | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-flood-impact/releases/tag/v1.0.0)（預留） |
-| 地下水與地層下陷分析（建置中） | 觀測井水位歷線與下陷公開彙總 | 8908 | [taiwan-groundwater](https://github.com/thorughbred78ai-svg/taiwan-groundwater)（預留） | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-groundwater/releases/tag/v1.0.0)（預留） |
+| 洪水影響評估引擎 | 淹水圖層轉受影響人口與資源統計 | 8907 | [taiwan-flood-impact](https://github.com/thorughbred78ai-svg/taiwan-flood-impact) | [releases（尚無 v1.0.0，待發布）](https://github.com/thorughbred78ai-svg/taiwan-flood-impact/releases) |
+| 地下水與地層下陷分析 | 觀測井水位歷線與下陷公開彙總 | 8908 | [taiwan-groundwater](https://github.com/thorughbred78ai-svg/taiwan-groundwater) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-groundwater/releases/tag/v1.0.0) |
 | **系列入口頁（本 repo）** | 彙整全部成員、分類搜尋與本機狀態偵測 | **8911** | [taiwan-water-open-series](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases/tag/v1.0.0) |
 
 授權：MIT，創作者 HHHuang。
@@ -103,8 +103,8 @@ Or download the Linux binary from the v1.0.0 release, verify its SHA256, and run
 ### Honest limits
 
 - This series is **assistive tooling, not an official government system**; hydraulics and outflow checks do not replace formal models or licensed-engineer sign-off, flood-potential maps are for preparedness rather than realtime flood forecasting, and demo/sample data is always labelled.
-- Batch 3 (`taiwan-flood-impact` on 8907 and `taiwan-groundwater` on 8908) was still under parallel development when this portal was built; their GitHub repos did not exist yet, so the card and table links are **reserved and labelled under construction**, not presented as reachable.
-- `storm-sewer-analyzer` (8899) has no v1.0.0 release yet; its release link points to the releases list.
+- In batch 3, `taiwan-groundwater` (8908) is public with a v1.0.0 release; `taiwan-flood-impact` (8907) is public and running, but its v1.0.0 release is still pending, so its card and table row are **labelled as having no release yet** and link to the releases list rather than pretending v1.0.0 exists.
+- `storm-sewer-analyzer` (8899) likewise has no v1.0.0 release yet; its release link points to the releases list.
 - The portal itself needs and stores no keys; health probing only connects to member ports on `127.0.0.1`.
 
 ### Deployment (systemd socket activation)
@@ -132,8 +132,8 @@ The service binds `127.0.0.1:8911` only and uses mimalloc (disable with `--no-de
 | 1D Open-Channel Hydraulics Checker | Section hydraulics, normal/critical depth, standard-step profiles | 8904 | [taiwan-1d-hydraulics](https://github.com/thorughbred78ai-svg/taiwan-1d-hydraulics) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-1d-hydraulics/releases/tag/v1.0.0) |
 | Development Outflow-Control Check | Peak flow, allowable discharge, detention and pump checks | 8905 | [taiwan-outflow-check](https://github.com/thorughbred78ai-svg/taiwan-outflow-check) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-outflow-check/releases/tag/v1.0.0) |
 | Water Rights & Water Use Statistics | Water-rights aggregates and sector use trends | 8906 | [taiwan-water-use](https://github.com/thorughbred78ai-svg/taiwan-water-use) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-water-use/releases/tag/v1.0.0) |
-| Flood Impact Assessment Engine (under construction) | Flood layers to affected population and resource statistics | 8907 | [taiwan-flood-impact](https://github.com/thorughbred78ai-svg/taiwan-flood-impact) (reserved) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-flood-impact/releases/tag/v1.0.0) (reserved) |
-| Groundwater & Land Subsidence Analysis (under construction) | Well hydrographs and public subsidence aggregates | 8908 | [taiwan-groundwater](https://github.com/thorughbred78ai-svg/taiwan-groundwater) (reserved) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-groundwater/releases/tag/v1.0.0) (reserved) |
+| Flood Impact Assessment Engine | Flood layers to affected population and resource statistics | 8907 | [taiwan-flood-impact](https://github.com/thorughbred78ai-svg/taiwan-flood-impact) | [Releases (no v1.0.0 yet, pending)](https://github.com/thorughbred78ai-svg/taiwan-flood-impact/releases) |
+| Groundwater & Land Subsidence Analysis | Well hydrographs and public subsidence aggregates | 8908 | [taiwan-groundwater](https://github.com/thorughbred78ai-svg/taiwan-groundwater) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-groundwater/releases/tag/v1.0.0) |
 | **Series portal (this repo)** | Catalogues every member, with search and local status probing | **8911** | [taiwan-water-open-series](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) | [v1.0.0](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases/tag/v1.0.0) |
 
 Licence: MIT. Creator: HHHuang.

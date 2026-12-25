@@ -61,8 +61,8 @@ footer{color:var(--mut);font-size:13px;line-height:1.7;padding:6px 2px 26px}
  <p data-i18n="intro2"></p>
  <div class="stats">
   <div class="stat"><div class="v" id="st-members">11</div><div class="k" data-i18n="stMembers"></div></div>
-  <div class="stat"><div class="v" id="st-released">8</div><div class="k" data-i18n="stReleased"></div></div>
-  <div class="stat"><div class="v" id="st-building">2</div><div class="k" data-i18n="stBuilding"></div></div>
+  <div class="stat"><div class="v" id="st-released">9</div><div class="k" data-i18n="stReleased"></div></div>
+  <div class="stat"><div class="v" id="st-norelease">2</div><div class="k" data-i18n="stNoRelease"></div></div>
   <div class="stat"><div class="v">MIT</div><div class="k" data-i18n="stLicense"></div></div>
   <div class="stat"><div class="v">127.0.0.1</div><div class="k" data-i18n="stLocal"></div></div>
  </div>
@@ -141,9 +141,9 @@ zh:{
  introH:"系列介紹",
  intro1:"本系列把台灣水務日常需要的計算與資料工具做成一支支小而專的 Rust 網頁服務：即時水情、水文分析、水理檢核、影響評估與統計視覺化。每支工具都是單一 binary、只綁 127.0.0.1、低頻服務以 systemd socket activation 喚醒、閒置 600 秒自動停止，不常駐吃資源；介面與 README 皆為繁體中文 / English 雙語。",
  intro2:"資料原則是不假造：免金鑰的公開來源直接串接；需要授權碼、api_key 或 token 的來源（CWA、MOENV、NCDR、IoW 會員等）在卡片上明標，由使用者自備金鑰；取不到的資料顯示未串接或無法判讀，不以示範數字冒充即時資料（示範平台會明標示範）。",
- stMembers:"系列成員",stReleased:"已有 v1.0.0 release",stBuilding:"第三批建置中",
+ stMembers:"系列成員",stReleased:"已有 v1.0.0 release",stNoRelease:"尚無 release",
  stLicense:"全部成員授權",stLocal:"僅綁本機，不對外開放",
- honestWarn:"誠實邊界：本系列為輔助工具，非政府官方系統，計算結果不取代技師簽證與正式審查。第三批 taiwan-flood-impact（8907）與 taiwan-groundwater（8908）於本入口頁建立時仍在平行開發中，GitHub repo 尚未建立，卡片連結為預留；storm-sewer-analyzer 尚無 v1.0.0 release，連結指向 releases 列表。",
+ honestWarn:"誠實邊界：本系列為輔助工具，非政府官方系統，計算結果不取代技師簽證與正式審查。第三批 taiwan-groundwater（8908）已發布 v1.0.0 release；taiwan-flood-impact（8907）repo 已公開但 v1.0.0 release 尚待發布，與 storm-sewer-analyzer 一樣明標尚無 release，連結指向 releases 列表。",
  membersH:"成員卡片牆",
  catAll:"全部",catRealtime:"即時資料",catHydrology:"水文分析",catHydraulics:"水理檢核",
  catImpact:"影響評估",catStats:"統計視覺化",
@@ -165,15 +165,15 @@ zh:{
  archIntro:"系列以即時水情 SDK 為資料底座，分析與檢核工具在其上運算，影響評估把水理與雨量結果轉成受影響對象統計；本入口頁只做目錄與本機狀態偵測，不持有金鑰、不轉送資料。",
  archSrcT:"資料來源層",archSrc:"水利署 OpenAPI / FHY 防災資訊服務網（免金鑰）、data.gov.tw 公開資料集；CWA 需授權碼、MOENV 需 api_key、NCDR 部分資料需 token、IoW 部分感測器需會員——需金鑰者一律由使用者自備並明標。",
  archSdkT:"資料底座：taiwan-water-data（8901）",archSdk:"把多來源即時水位、雨量、水庫、地下水與警報正規化成統一 JSON schema，提供測站目錄、快取與來源連通狀態；其他成員逐步改吃此 SDK，避免每支工具各寫一套抓取邏輯。",
- archAnaT:"水文與統計分析層",archAna:"taiwan-idf（8902）產出設計雨量；taiwan-water-quality（8903）算 RPI/CTSI；taiwan-water-use（8906）彙總水權與用水；taiwan-groundwater（8908，建置中）分析地下水位與地層下陷。",
+ archAnaT:"水文與統計分析層",archAna:"taiwan-idf（8902）產出設計雨量；taiwan-water-quality（8903）算 RPI/CTSI；taiwan-water-use（8906）彙總水權與用水；taiwan-groundwater（8908）分析地下水位與地層下陷。",
  archHydT:"水理檢核層",archHyd:"taiwan-1d-hydraulics（8904）算斷面水理與水面線；taiwan-outflow-check（8905）吃 IDF 設計雨量做開發出流與滯洪檢核；storm-sewer-analyzer（8899）做雨水下水道斷面檢核。",
- archImpT:"影響評估層",archImp:"taoyuan-impact（8888）與 taiwan-flood-impact（8907，建置中）把淹水範圍、雨量與警報轉成受影響地址點、人口、避難收容所與救災資源統計；淹水潛勢僅供防災整備，非即時淹水預報。",
+ archImpT:"影響評估層",archImp:"taoyuan-impact（8888）與 taiwan-flood-impact（8907）把淹水範圍、雨量與警報轉成受影響地址點、人口、避難收容所與救災資源統計；淹水潛勢僅供防災整備，非即時淹水預報。",
  archPortalT:"入口層：本頁（8911）",archPortal:"彙整 11 個成員的卡片、分類、搜尋篩選、GitHub / release 連結與本機健康偵測；river-smart-platform（8900）為河川營運示範介面，示範資料明標。",
  archNote:"國外參考專案（SFINCS、LISFLOOD-FP、HEC-RAS 等 GPL 或免費非開源者）僅借鑑功能設計，不複製程式碼，以免污染 MIT 授權。",
  tableH:"系列成員互連表",
  thName:"名稱",thCat:"分類",thStatus:"狀態",
  licenseH:"授權與誠實邊界",
- license1:"全部成員以 MIT 授權公開，創作者 HHHuang；每個 repo 附 LICENSE、雙語 README、截圖與 v1.0.0 release（Linux binary + SHA256，建置中與尚無 release 者如卡片標示）。無 header logo，repo 內不含金鑰與個人資料。",
+ license1:"全部成員以 MIT 授權公開，創作者 HHHuang；每個 repo 附 LICENSE、雙語 README 與截圖；v1.0.0 release（Linux binary + SHA256）尚待發布者如卡片標示，連結指向 releases 列表。無 header logo，repo 內不含金鑰與個人資料。",
  license2:"需 token/key 的功能一律明標並由使用者自備：CWA 授權碼、MOENV api_key、NCDR token、IoW 會員。本入口頁本身不需要也不儲存任何金鑰；健康偵測只連向 127.0.0.1 的成員埠。",
  licenseWarn:"本系列為輔助工具、非官方系統：水理與出流檢核不取代 HEC-RAS 等正式模式與技師簽證；淹水潛勢為防災整備用途，不作即時淹水預報；示範資料與範例資料均明標，不冒充即時或官方數據。使用者應以專業判斷覆核輸出。",
  footer1:"台灣水資源開放系列（Taiwan Water Open Series）· 創作者 HHHuang · MIT License · 入口頁 port 8911（127.0.0.1）",
@@ -185,9 +185,9 @@ en:{
  introH:"About the series",
  intro1:"The series turns everyday Taiwan water-work calculations and data tasks into small, focused Rust web services: realtime data, hydrology, hydraulics checks, impact assessment and statistics. Each tool is a single binary bound to 127.0.0.1 only; low-frequency services wake via systemd socket activation and stop after 600 idle seconds instead of staying resident. Every UI and README is bilingual (Traditional Chinese / English).",
  intro2:"The data rule is no fabrication: key-free public sources are integrated directly; sources that need a key or token (CWA, MOENV, NCDR, IoW membership) are labelled on the card and use your own credentials; unavailable data is shown as not integrated or not determinable, never dressed up as live data (demo platforms say so).",
- stMembers:"Series members",stReleased:"With a v1.0.0 release",stBuilding:"Batch 3 under construction",
+ stMembers:"Series members",stReleased:"With a v1.0.0 release",stNoRelease:"No release yet",
  stLicense:"Licence of every member",stLocal:"Localhost only, not exposed",
- honestWarn:"Honest limits: this series is a set of assistive tools, not an official government system, and results do not replace licensed-engineer sign-off or formal review. Batch 3 (taiwan-flood-impact on 8907 and taiwan-groundwater on 8908) was still under parallel development when this portal was built; their GitHub repos did not exist yet and the card links are reserved. storm-sewer-analyzer has no v1.0.0 release yet, so its link points to the releases list.",
+ honestWarn:"Honest limits: this series is a set of assistive tools, not an official government system, and results do not replace licensed-engineer sign-off or formal review. In batch 3, taiwan-groundwater (8908) has a v1.0.0 release; taiwan-flood-impact (8907) is public but its v1.0.0 release is still pending, so like storm-sewer-analyzer it is labelled as having no release yet and links to the releases list.",
  membersH:"Member cards",
  catAll:"All",catRealtime:"Realtime data",catHydrology:"Hydrology",catHydraulics:"Hydraulics checks",
  catImpact:"Impact assessment",catStats:"Statistics & visualisation",
@@ -209,15 +209,15 @@ en:{
  archIntro:"The realtime water-data SDK is the data foundation; analysis and hydraulics tools compute on top of it; impact tools turn hydraulics and rainfall into affected-people statistics. This portal only catalogues members and probes local status; it holds no keys and forwards no data.",
  archSrcT:"Data sources",archSrc:"WRA OpenAPI and the FHY disaster-prevention service (key-free), data.gov.tw open datasets; CWA needs an authorisation key, MOENV an api_key, parts of NCDR a token, and some IoW sensors a membership. Keyed sources are always labelled and use your own credentials.",
  archSdkT:"Data foundation: taiwan-water-data (8901)",archSdk:"Normalises multi-source realtime river and groundwater levels, rainfall, reservoir data and alerts into one JSON schema, with a station catalogue, caching and per-source connectivity status. Other members gradually consume this SDK instead of each writing its own fetchers.",
- archAnaT:"Hydrology and statistics layer",archAna:"taiwan-idf (8902) produces design rainfall; taiwan-water-quality (8903) computes RPI/CTSI; taiwan-water-use (8906) aggregates water rights and water use; taiwan-groundwater (8908, under construction) analyses groundwater levels and land subsidence.",
+ archAnaT:"Hydrology and statistics layer",archAna:"taiwan-idf (8902) produces design rainfall; taiwan-water-quality (8903) computes RPI/CTSI; taiwan-water-use (8906) aggregates water rights and water use; taiwan-groundwater (8908) analyses groundwater levels and land subsidence.",
  archHydT:"Hydraulics check layer",archHyd:"taiwan-1d-hydraulics (8904) computes section hydraulics and water-surface profiles; taiwan-outflow-check (8905) consumes IDF design rainfall for development outflow and detention checks; storm-sewer-analyzer (8899) checks storm-sewer sections.",
- archImpT:"Impact assessment layer",archImp:"taoyuan-impact (8888) and taiwan-flood-impact (8907, under construction) turn flood extents, rainfall and alerts into affected address points, population, shelters and rescue-resource statistics. Flood-potential maps are for preparedness, not realtime flood forecasting.",
+ archImpT:"Impact assessment layer",archImp:"taoyuan-impact (8888) and taiwan-flood-impact (8907) turn flood extents, rainfall and alerts into affected address points, population, shelters and rescue-resource statistics. Flood-potential maps are for preparedness, not realtime flood forecasting.",
  archPortalT:"Portal layer: this page (8911)",archPortal:"Catalogues all 11 members with cards, categories, search and filters, GitHub / release links and local health probing. river-smart-platform (8900) is a river-operations demo interface with labelled demo data.",
  archNote:"Foreign references (GPL or free-but-not-open-source tools such as SFINCS, LISFLOOD-FP and HEC-RAS) inform feature design only; no code is copied, keeping the MIT licence clean.",
  tableH:"Series member cross-links",
  thName:"Name",thCat:"Category",thStatus:"Status",
  licenseH:"Licence and honest limits",
- license1:"Every member is published under the MIT licence by creator HHHuang, with a LICENSE file, bilingual README, screenshot and a v1.0.0 release (Linux binary plus SHA256), except where a card says under construction or no release yet. No header logos, and no keys or personal data in any repo.",
+ license1:"Every member is published under the MIT licence by creator HHHuang, with a LICENSE file, bilingual README and screenshot; where a v1.0.0 release (Linux binary plus SHA256) is still pending, the card says so and links to the releases list. No header logos, and no keys or personal data in any repo.",
  license2:"Features that need a token or key are always labelled and use your own credentials: CWA authorisation key, MOENV api_key, NCDR token, IoW membership. This portal needs and stores no keys; health probing only connects to member ports on 127.0.0.1.",
  licenseWarn:"This series is assistive tooling, not an official system: hydraulics and outflow checks do not replace formal models such as HEC-RAS or licensed-engineer sign-off; flood-potential maps are for preparedness, not realtime flood forecasting; demo and sample data are labelled and never passed off as live or official figures. Review outputs with professional judgement.",
  footer1:"Taiwan Water Open Series · Creator HHHuang · MIT License · Portal port 8911 (127.0.0.1)",
@@ -343,7 +343,7 @@ fetch("/api/members").then(r=>r.json()).then(d=>{
  members=d.members;
  document.getElementById("st-members").textContent=members.length;
  document.getElementById("st-released").textContent=members.filter(m=>m.status==="released").length;
- document.getElementById("st-building").textContent=members.filter(m=>m.status==="building").length;
+ document.getElementById("st-norelease").textContent=members.filter(m=>m.status==="no-release").length;
  render();
  if(new URLSearchParams(location.search).get("probe")==="1")probe();
 }).catch(()=>{render();});

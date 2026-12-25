@@ -6,9 +6,10 @@
 // 並在前端以 fetch（no-cors）偵測各成員本機 health 端點是否可達。
 //
 // 誠實邊界：
-//   - 第三批 taiwan-flood-impact / taiwan-groundwater 於本入口頁建立時仍在
-//     平行開發中，repo 尚未建立；連結為預留並明標「建置中」，不假裝可達。
-//   - storm-sewer-analyzer 尚無 v1.0.0 release，卡片明標並連到 releases 列表。
+//   - 第三批 taiwan-groundwater 已發布 v1.0.0 release；taiwan-flood-impact
+//     repo 已公開但尚無 v1.0.0 release（待發布），卡片明標並連到 releases
+//     列表，不假裝已有 release。
+//   - storm-sewer-analyzer 同樣尚無 v1.0.0 release，卡片明標並連到 releases 列表。
 //   - 健康偵測跨 port 受 CORS 限制，只能判斷「埠是否有回應」，讀不到狀態碼
 //     與內容；偵測不到顯示未啟動/未知，不假裝在線。偵測會喚醒 socket
 //     activation 的成員服務。
@@ -58,7 +59,7 @@ impl Member {
     }
     pub fn release_url(&self) -> String {
         match self.status {
-            "released" | "building" => format!("{}/releases/tag/v1.0.0", self.repo_url()),
+            "released" => format!("{}/releases/tag/v1.0.0", self.repo_url()),
             _ => format!("{}/releases", self.repo_url()),
         }
     }
@@ -217,26 +218,26 @@ pub const MEMBERS: &[Member] = &[
         repo: "taiwan-flood-impact",
         name_zh: "洪水影響評估引擎",
         name_en: "Flood Impact Assessment Engine",
-        desc_zh: "給定淹水範圍或深度圖層，統計受影響地址點、人口與救災資源；縣市可切換（建置中）。",
-        desc_en: "Given a flood extent or depth layer, counts affected address points, population and rescue resources; county-switchable (under construction).",
+        desc_zh: "給定淹水範圍或深度圖層，統計受影響地址點、人口與救災資源；縣市可切換。",
+        desc_en: "Given a flood extent or depth layer, counts affected address points, population and rescue resources; county-switchable.",
         port: 8907,
         category: "impact",
         batch: "batch3",
-        status: "building",
+        status: "no-release",
         health_path: "/api/health",
-        token_zh: Some("即時情境可能需 NCDR token 與 CWA 授權碼，依建置結果明標。"),
-        token_en: Some("Live scenarios may need an NCDR token and a CWA key; to be labelled as built."),
+        token_zh: Some("即時情境可能需 NCDR token 與 CWA 授權碼，未串接前明標、不顯示假資料。"),
+        token_en: Some("Live scenarios may need an NCDR token and a CWA key; labelled until integrated, never faked."),
     },
     Member {
         repo: "taiwan-groundwater",
         name_zh: "地下水與地層下陷分析",
         name_en: "Groundwater & Land Subsidence Analysis",
-        desc_zh: "觀測井目錄、水位歷線與統計、地層下陷公開彙總（建置中）。",
-        desc_en: "Observation-well catalogue, water-level hydrographs and statistics, and public land-subsidence aggregates (under construction).",
+        desc_zh: "觀測井目錄、水位歷線與統計、地層下陷公開彙總。",
+        desc_en: "Observation-well catalogue, water-level hydrographs and statistics, and public land-subsidence aggregates.",
         port: 8908,
         category: "hydrology",
         batch: "batch3",
-        status: "building",
+        status: "released",
         health_path: "/api/health",
         token_zh: Some("公開彙總免金鑰；IoW 即時地下水位端點待驗證。"),
         token_en: Some("Public aggregates need no key; IoW realtime groundwater endpoints are still being verified."),
@@ -428,21 +429,21 @@ mod tests {
     #[test]
     fn status_counts_match_reality_at_build_time() {
         let count = |s: &str| MEMBERS.iter().filter(|m| m.status == s).count();
-        assert_eq!(count("released"), 8);
-        assert_eq!(count("no-release"), 1);
-        assert_eq!(count("building"), 2);
+        assert_eq!(count("released"), 9);
+        assert_eq!(count("no-release"), 2);
+        assert_eq!(count("building"), 0);
         let building: Vec<&str> = MEMBERS
             .iter()
             .filter(|m| m.status == "building")
             .map(|m| m.repo)
             .collect();
-        assert_eq!(building, ["taiwan-flood-impact", "taiwan-groundwater"]);
+        assert!(building.is_empty());
         let no_release: Vec<&str> = MEMBERS
             .iter()
             .filter(|m| m.status == "no-release")
             .map(|m| m.repo)
             .collect();
-        assert_eq!(no_release, ["storm-sewer-analyzer"]);
+        assert_eq!(no_release, ["storm-sewer-analyzer", "taiwan-flood-impact"]);
     }
 
     #[test]
