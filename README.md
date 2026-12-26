@@ -1,3 +1,19 @@
+# Taiwan Water Open Series — 11 MIT water tools, one portal
+
+> **Pain point:** Taiwan water tools are scattered across repos. This portal catalogues the 11-tool MIT series with local health probing.
+
+[English](#english) | [繁體中文](#zh-tw)
+
+**One-line install:** `git clone https://github.com/thorughbred78ai-svg/taiwan-water-open-series && cd taiwan-water-open-series && cargo run --release → http://127.0.0.1:8911`
+
+![screenshot](docs/screenshot.png)
+
+**Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
+
+---
+
+<a id="zh-tw"></a>
+
 # 台灣水資源開放系列入口頁（taiwan-water-open-series）
 
 [繁體中文](#繁體中文) | [English](#english)
