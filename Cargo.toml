@@ -3,7 +3,7 @@ name = "taiwan-water-open-series"
 version = "1.0.1"
 edition = "2021"
 description = "台灣水資源開放系列入口頁 / Taiwan Water Open Series portal: catalogue of 11 MIT water tools with local health probing, categories, search and cross-links (Rust axum, bilingual zh-TW/EN)"
-license = "MIT"
+license = "MIT OR Apache-2.0"
 
 [features]
 default = ["mimalloc"]

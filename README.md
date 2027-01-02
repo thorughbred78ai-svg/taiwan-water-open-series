@@ -23,11 +23,11 @@
 
 ## 繁體中文
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-water-open-series)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/) [![Taiwan Water Open Series](https://img.shields.io/badge/Taiwan%20Water-Open%20Series-0e7c9c.svg)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) [![Creator: HHHuang](https://img.shields.io/badge/Creator-HHHuang-blue.svg)](https://github.com/thorughbred78ai-svg)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-water-open-series)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/) [![Taiwan Water Open Series](https://img.shields.io/badge/Taiwan%20Water-Open%20Series-0e7c9c.svg)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) [![Creator: HHHuang](https://img.shields.io/badge/Creator-HHHuang-blue.svg)](https://github.com/thorughbred78ai-svg)
 
 ![Screenshot](docs/screenshot.png)
 
-**台灣水資源開放系列**（Taiwan Water Open Series）的入口頁，彙整全部 11 個成員（既有 3 + 第一批 3 + 第二批 3 + 第三批 2）：成員卡片牆（即時資料 / 水文分析 / 水理檢核 / 影響評估 / 統計視覺化五分類）、搜尋與分類篩選、每個成員的本機 port、GitHub repo 與 release 連結、系列架構與資料流說明，以及授權與誠實邊界。創作者 HHHuang，MIT 授權。
+**台灣水資源開放系列**（Taiwan Water Open Series）的入口頁，彙整全部 11 個成員（既有 3 + 第一批 3 + 第二批 3 + 第三批 2）：成員卡片牆（即時資料 / 水文分析 / 水理檢核 / 影響評估 / 統計視覺化五分類）、搜尋與分類篩選、每個成員的本機 port、GitHub repo 與 release 連結、系列架構與資料流說明，以及授權與誠實邊界。創作者 HHHuang，MIT OR Apache-2.0 雙授權。
 
 一行啟動：
 
@@ -96,7 +96,7 @@ Telegram 查詢與推播範例：[`telegram/`](telegram/) 內含 Python 標準�
 
 ## English
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-water-open-series)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/) [![Taiwan Water Open Series](https://img.shields.io/badge/Taiwan%20Water-Open%20Series-0e7c9c.svg)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) [![Creator: HHHuang](https://img.shields.io/badge/Creator-HHHuang-blue.svg)](https://github.com/thorughbred78ai-svg)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-water-open-series)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/) [![Taiwan Water Open Series](https://img.shields.io/badge/Taiwan%20Water-Open%20Series-0e7c9c.svg)](https://github.com/thorughbred78ai-svg/taiwan-water-open-series) [![Creator: HHHuang](https://img.shields.io/badge/Creator-HHHuang-blue.svg)](https://github.com/thorughbred78ai-svg)
 
 ![Screenshot](docs/screenshot.png)
 
