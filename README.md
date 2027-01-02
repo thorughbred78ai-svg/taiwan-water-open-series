@@ -1,5 +1,8 @@
 # Taiwan Water Open Series — 11 MIT water tools, one portal
 
+> **Maintenance status: frozen / 維護狀態：凍結。** No new features; security/dependency fixes only. For active development see [thorughbred78ai-svg.github.io](https://github.com/thorughbred78ai-svg/thorughbred78ai-svg.github.io) (project showcase). 本專案已凍結新功能，僅修安全與依賴問題；現役開發請見 [thorughbred78ai-svg.github.io](https://github.com/thorughbred78ai-svg/thorughbred78ai-svg.github.io)。
+
+
 > **Pain point:** Taiwan water tools are scattered across repos. This portal catalogues the 11-tool MIT series with local health probing.
 
 [English](#english) | [繁體中文](#zh-tw)
